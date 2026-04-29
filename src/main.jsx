@@ -9,8 +9,11 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
+// Eliminar Service Worker si existe (Causa pantalla en blanco en Capacitor al actualizar)
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js');
+  navigator.serviceWorker.getRegistrations().then(function(registrations) {
+    for(let registration of registrations) {
+      registration.unregister();
+    }
   });
 }
